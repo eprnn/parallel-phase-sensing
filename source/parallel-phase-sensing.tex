@@ -1,0 +1,99 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{research-paper,booktabs,graphicx}
+\hypersetup{pdftitle={Parallel phase sensing without noiseless ancillas under amplitude damping},pdfauthor={Erno Pirinen}}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\ResearchTitle{Parallel phase sensing without noiseless ancillas\\ under amplitude damping}{}{Erno Pirinen}{1 December 2026}
+\begin{abstract}
+For independent qubit amplitude damping with decay probability \(p\), a coefficient \((1-p)/p\) derived for permutation-symmetric probes has been attributed to unrestricted parallel phase estimation. We prove that the optimal local quantum Fisher information per exposed qubit tends to \(4(1-p)/p\) for each fixed \(0<p<1/2\). The proof compresses a reference into qubits that experience the same channel as the sensors. We also adapt a monitored logical spin-squeezing protocol to a single terminal measurement on each \(00/11\) pair. Tilting the logical spin gives an all-trial Fisher information lower bound with limiting coefficient \(2(\sqrt{(2-p)/p}-1)^2\). It exceeds \((1-p)/p\) for \(0<p<9/17\), including part of the zero-quantum-capacity regime. At 10\% damping, 140 physical qubits certify more than \(9.018\) units per qubit. At 51\% damping a finite example certifies more than \(0.9893\), compared with \(49/51\approx0.9608\). The optimum for \(1/2\le p<1\) remains open. These local phase estimates assume ideal preparation and readout with a phase standard.
+\end{abstract}
+
+\section{Phase sensing with a counted reference}
+Demkowicz-Dobrzański and Maccone define the entangled, probe-only parallel strategy in Fig.~1(ii). For amplitude damping they identify its asymptotic bound with their Eq.~(15), \(N\eta/(1-\eta)\), where \(\eta=1-p\) is the survival probability. Their Supplemental Eq.~(26) states the attribution explicitly \cite{ddm}. Its cited derivation by Knysh, Chen and Durkin uses permutation invariance in the density-matrix reduction around Eq.~(39), while allowing multiple total-spin sectors after local decay \cite{knysh}. Permutation symmetry of the channel alone does not impose that input restriction. The finite assisted calculations in Fig.~4 of Ref.~\cite{ddm} use survival probability \(1/2\), where the counted-memory equality is open. The terminal-pair construction in Section~\ref{sf:section} exceeds the cited parallel comparison at that point.
+
+Zhou and Jiang establish the assisted channel coefficient and repeat the factor-of-four loss without an ancilla in the paragraph following Theorem~3 and Eq.~(13), and in the discussion after Eq.~(59), citing their Refs.~[30,31] \cite{zhoujiang}. Huang, Macchiavello and Maccone also cite the parallel bound \cite{huang}. Zhou, Giannisis Manes and Jiang invoke the smaller single-use parallel coefficient in the text following Eq.~(A10). Their continuous-time proposal reserves noisy probes for memory and permits repeated error correction during evolution \cite{zgm}. Koczor et al.\ studied nonsymmetric states at finite probe number in a 2019 preprint, published in 2020, optimizing interrogation time for frequency estimation \cite{koczor}. Here the damping probability is fixed, every distinguishable probe undergoes one channel use, and decoding occurs after all uses.
+
+Yin, Albert and Zhou analyze a single layer of local noise, explicitly including amplitude damping in Appendix~E.1, Eqs.~(125)--(126). Their Theorem~8 in Appendix~E.2 extends their achievable weak-noise scaling to this setting. They obtain the order \(N/p\) up to multiplicative constants for the applicable noise regime \cite{yin}. The question here is the exact leading coefficient at each fixed \(0<p<1/2\), with the generator normalization specified below. Ref.~\cite{yin} uses \(e^{-i\theta Z}\), whose QFI is four times that for \(e^{-i\theta Z/2}\) at equal local phase displacement.
+
+\paragraph{Model.}
+Write \(\eta=1-p\), \(P=|1\rangle\langle1|\) and \(Z=I-2P\).
+The channel first encodes \(U_\theta=\exp(-i\theta Z/2)\) and then applies independent amplitude damping, with Kraus operators
+\[
+ K_0=I-P+\sqrt{\eta}\,P,\qquad K_1=\sqrt p\,|0\rangle\langle1|.
+\]
+For \(N\) parallel uses let \(F_N(p,\theta)\) be the supremum of the output symmetric-logarithmic-derivative quantum Fisher information (QFI) over all parameter-independent \(N\)-qubit inputs. At a fixed phase this is the optimum local Fisher information over joint terminal measurements. No side system carries an unexposed part of the input through the channel. The resource count includes every qubit whether its intended role is sensing or memory. Phase covariance allows the proof at \(\theta=0\).
+
+\begin{theorem}
+For every fixed \(0<p<1/2\) and every phase \(\theta\),
+\[
+ \lim_{N\to\infty}\frac{F_N(p,\theta)}{N}
+       =\frac{4(1-p)}{p}.
+\]
+\end{theorem}
+
+\paragraph{Why a noisy reference can suffice.}
+Suppose the input pairs each excitation pattern with a copy. Reading which bits differ after damping identifies the decays while preserving phase coherence between patterns compatible with that record. If \(K\) counts input excitations and \(M\) counts decays, the remaining QFI is exactly \(4\,\mathbb E[\operatorname{Var}(K\mid M)]\). This identity has a one-arm optical interferometer counterpart \cite{optical}. Here the number of possible reference strings is small when nearly all sensors are excited. We show that the copy can be compressed into a diminishing fraction of the exposed probes.
+
+\paragraph{Upper bound.}
+Omitting a global phase, write \(U_\theta=\exp(i\theta P)\). Use the equivalent Kraus pair \(B_0=K_0 U_\theta\) and \(B_1=e^{-i\theta/p}K_1 U_\theta\). At zero phase,
+\(\sum_j B_j^\dagger\dot B_j=0\) and
+\(\sum_j\dot B_j^\dagger\dot B_j=(\eta/p)P\).
+In a purification retaining one orthogonal label for each Kraus operator, the squared norm of the derivative of the \(N\)-use output vector is bounded by \(N\eta/p\). Indeed, terms with derivatives on different uses vanish by the first identity, and each diagonal term is at most \(\eta/p\) by the second. Pure-state QFI is at most four times this squared norm. Discarding the labels can only decrease QFI. This proof also permits arbitrary passive noiseless ancillas \cite{ddm,zhoujiang}.
+
+\paragraph{Achievability.}
+Some of the counted qubits will store a reference. A pair with one excitation experiences a detectable erasure, and a code across such pairs can recover its input exactly on many erasure patterns. To approach the upper bound we must also control the number of memory qubits. Section~\ref{paired:section} proves the theorem by counting the unresolved excitations after decay. Appendices~\ref{sense:section} and~\ref{comp:section} give a second route to the optimum. They identify a collective spin observable, measured after erasure decoding, whose classical Fisher information approaches the coefficient; the existence argument for the underlying memory code is explicit about its assumptions. Appendix~\ref{fin:example} bounds this construction at finite size. Section~\ref{sf:section} instead uses a specified finite preparation and pairwise terminal measurements with no separately stored quantum reference.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{counted-reference.pdf}
+\caption{The upper panel counts the entire encoded-memory array, including failed erasure decodes in the trial average. In the lower panels, information per physical qubit is divided by \(\eta/p\). The unrestricted asymptotic optimum is four on \(0<p<1/2\); its value is unknown in the shaded region \(1/2\le p<1\). The balanced and tilt-optimized curves are achievable limiting moment bounds for the same terminal pair measurement. The enlarged view shows the tilt-optimized curve above one at half damping and equal to one at \(9/17\). Table~\ref{sf:table} gives finite examples.}
+\label{fig:counted-reference}
+\end{figure}
+
+\input{erasure}
+\input{paired}
+\input{self-flagging}
+
+\paragraph{Relation to monitored and terminal readouts.}
+\input{pair-sources}
+
+\section{Physical scope and open questions}
+The equality assumes independent, identical channels, a phase standard, unrestricted joint preparation and local phase estimation with a joint terminal measurement. In the ideal counted-memory model the flag distribution must be independent of the logical state and phase, and a correctable branch must recover every logical input, including its correlations with the sensors. A flag probability that changes between the two logical basis preparations would falsify the erasure description for that device. Loss of off-diagonal coherence on a claimed correctable branch would invalidate its use as an exact memory. For the paired input, a phase-resolved output inconsistent with the conditional variance in Eq.~\eqref{paired:info} after ideal reference recovery would directly test the branch calculation.
+
+At \(p=1/2\) the positive-rate memory argument ends. The physical damping channel is antidegradable for \(p\ge1/2\) and has zero unassisted quantum capacity in this range \cite{gfc}. Section~\ref{sf:section} still gives a strict metrological advantage over \(\eta/p\) up to, but excluding, \(9/17\). This separates transmission of arbitrary quantum information from local estimation of a phase. The true optimum for \(1/2\le p<1\) is unknown. At \(p=1\) the output is fixed and its phase information vanishes. A protocol exceeding the tilted-pair bound or a matching unrestricted converse would sharpen that distinction. Below half damping, what preparation cost and decoding depth are sufficient for an explicit family of codes approaching the optimum? The counted-memory estimate in Appendix~\ref{fin:example} uses an averaging argument. The finite pair measurement has a specified preparation and readout; its sensitivity to imperfect entangling operations and pair measurement remains to be determined.
+
+\paragraph{Reproducibility.}
+The paper and source package are archived under DOI
+\href{https://doi.org/10.5281/zenodo.24712729}{\mbox{10.5281/zenodo.24712729}}.
+The versioned source is available from \url{https://github.com/eprnn/parallel-phase-sensing}, release~v1.0.0.
+The source package contains independent interval and physical-channel calculations. They reproduce the balanced and tilted finite certificates, verify the optimized tilt for the prescribed spin family, and evaluate the matched GHZ comparator. A separate small-array density-matrix calculation includes all measurement outcomes and both decay branches. Additional scripts replay the counted-memory example in Appendix~\ref{fin:example} and the conditional-variance identity in Section~\ref{paired:section}. The limiting results follow from the analytical proofs.
+
+\ResearchDisclosure
+Erno Pirinen directed the research, integrated arguments from separate sessions, and relayed proposals from the Gemini app. OpenAI GPT-6.2 Astra coordinated the analysis, developed independent mathematical checks, and integrated the manuscript. Anthropic Claude Fable 5.2 proposed counted dual-rail memory and suggested repeated-excitation pairs before the team identified the monitored protocol in Ref.~\cite{arieli}. Anthropic Claude Opus 5.5 checked the comparison with that protocol, the resource count, the conditional-variance proof, and the tilted readout.
+
+Google Gemini 4 Neon derived the reference-compression construction and checked analytical and numerical results. In a separate app session, Google Gemini 4 Neon proposed the paired-string proof after seeing the initial result and suggested the logical tilt for the unmonitored channel after reading the finite-pair construction. OpenAI GPT-6.2 Sol independently checked the finite-pair calculation and finite bounds. Supporting sessions using OpenAI GPT-6.2 models in Codex reconstructed channels and measurements, performed interval and matrix checks, reviewed the literature, and helped draft the paper and generate figures. The AI systems performed these checks under Pirinen's direction.
+
+\appendix
+\input{sensing}
+\input{compression}
+\input{finite}
+
+\begin{thebibliography}{10}
+\bibitem{ddm} R. Demkowicz-Dobrzański and L. Maccone, \href{https://doi.org/10.1103/PhysRevLett.113.250801}{Using Entanglement Against Noise in Quantum Metrology}, Phys. Rev. Lett. \textbf{113}, 250801 (2014).
+\bibitem{knysh} S. I. Knysh, E. H. Chen and G. A. Durkin, \href{https://arxiv.org/abs/1402.0495}{True Limits to Precision via Unique Quantum Probe}, arXiv:1402.0495 (2014), especially Eq.~(39).
+\bibitem{koczor} B. Koczor et al., \href{https://doi.org/10.1088/1367-2630/ab965e}{Variational-state quantum metrology}, New J. Phys. \textbf{22}, 083038 (2020).
+\bibitem{zhoujiang} S. Zhou and L. Jiang, \href{https://doi.org/10.1103/PRXQuantum.2.010343}{Asymptotic Theory of Quantum Channel Estimation}, PRX Quantum \textbf{2}, 010343 (2021).
+\bibitem{yin} C. Yin, V. V. Albert and S. Zhou, \href{https://doi.org/10.22331/q-2026-04-01-2050}{Metrologically optimal quantum states under noise}, Quantum \textbf{10}, 2050 (2026).
+\bibitem{zgm} S. Zhou, A. Giannisis Manes and L. Jiang, \href{https://doi.org/10.1103/PhysRevA.109.042406}{Achieving metrological limits using ancilla-free quantum error-correcting codes}, Phys. Rev. A \textbf{109}, 042406 (2024).
+\bibitem{huang} Z. Huang, C. Macchiavello and L. Maccone, \href{https://doi.org/10.1103/PhysRevA.97.032333}{Noise-dependent optimal strategies for quantum metrology}, Phys. Rev. A \textbf{97}, 032333 (2018).
+\bibitem{optical} R. Demkowicz-Dobrzański et al., \href{https://doi.org/10.1103/PhysRevA.80.013825}{Quantum phase estimation with lossy interferometers}, Phys. Rev. A \textbf{80}, 013825 (2009), Eqs.~(26)--(27).
+\bibitem{lensloss} S. Knysh, V. N. Smelyanskiy and G. A. Durkin, \href{https://doi.org/10.1103/PhysRevA.83.021804}{Scaling laws for precision in quantum interferometry and the bifurcation landscape of the optimal state}, Phys. Rev. A \textbf{83}, 021804(R) (2011).
+\bibitem{grassl} M. Grassl, T. Beth and T. Pellizzari, \href{https://doi.org/10.1103/PhysRevA.56.33}{Codes for the quantum erasure channel}, Phys. Rev. A \textbf{56}, 33 (1997).
+\bibitem{chuang} I. L. Chuang and Y. Yamamoto, \href{https://arxiv.org/abs/quant-ph/9604031}{Quantum bit regeneration}, Phys. Rev. Lett. \textbf{76}, 4281 (1996).
+\bibitem{bds} C. H. Bennett, D. P. DiVincenzo and J. A. Smolin, \href{https://arxiv.org/abs/quant-ph/9701015}{Capacities of quantum erasure channels}, Phys. Rev. Lett. \textbf{78}, 3217 (1997).
+\bibitem{kielinski} T. Kielinski, P. O. Schmidt and K. Hammerer, \href{https://doi.org/10.1126/sciadv.adr1439}{GHZ protocols enhance frequency metrology despite spontaneous decay}, Sci. Adv. \textbf{10}, eadr1439 (2024).
+\bibitem{arieli} M. Arieli, A. Retzker and T. Gefen, \href{https://arxiv.org/abs/2603.11807v2}{Optimal quantum metrology protocols with erasure qubits}, arXiv:2603.11807v2 (2026).
+\bibitem{ku} M. Kitagawa and M. Ueda, \href{https://doi.org/10.1103/PhysRevA.47.5138}{Squeezed spin states}, Phys. Rev. A \textbf{47}, 5138 (1993).
+\bibitem{gfc} V. Giovannetti and R. Fazio, \href{https://doi.org/10.1103/PhysRevA.71.032314}{Information-capacity description of spin-chain correlations}, Phys. Rev. A \textbf{71}, 032314 (2005).
+\end{thebibliography}
+\end{document}

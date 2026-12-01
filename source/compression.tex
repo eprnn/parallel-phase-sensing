@@ -1,0 +1,141 @@
+\section{Compression of the sensing reference}\label{comp:section}
+
+Fix \(0<p<1/2\), write \(\eta=1-p\), and choose a rate \(0<R<1-2p\).
+Let \(F_N(p,\theta)\) denote the supremum of the output SLD quantum Fisher
+information over inputs on the \(N\) exposed qubits. We work first at
+\(\theta=0\). The assisted input in the sensing construction uses a pure
+reference. We will prepare a modified input whose reference can be recovered
+after the same noisy layer as the sensors.
+
+\subsection{Projecting the input and encoding its Schmidt support}
+
+Write the logical spin state as \(\sum_z c_z|z\rangle\) and its encoded state
+as \(|\Psi\rangle\) on the sensors \(S\) and reference \(A=A_1A_2\).
+In the computational basis the only occupied vectors have the form
+\(|x\rangle_S|x\rangle_{A_1}|z\rangle_{A_2}\). For each fixed \(z\), the
+single-site encoding is a product over sites. Its probability for \(x_j=0\)
+is either \(\sin^2(\delta+\epsilon)\) or \(\sin^2(\delta-\epsilon)\),
+according to \(z_j\). Hence for \(0<\epsilon<\delta<\pi/4\) each such
+probability is at most \(q_+=\sin^2(\delta+\epsilon)\).
+Let \(q_+<q_*<1/2\), and let \(\Pi\) project \(S\) onto the words with at
+most \(t=\lfloor nq_*\rfloor\) zeros. Orthogonality of the reference records
+makes the discarded mass a classical mixture. With independent Bernoulli
+variables \(B_j(z)\) having the above single-site means, it is
+\begin{equation}
+ \Delta=1-\langle\Psi|(\Pi\otimes I)|\Psi\rangle
+ =\sum_z |c_z|^2\,\Pr\!\left[\sum_j B_j(z)>t\right]
+ \le \exp\{-2n(q_*-q_+)^2\}.
+ \label{comp:tail}
+\end{equation}
+Indeed, an integer exceeding \(t\) exceeds \(nq_*\), so Hoeffding's
+inequality gives the same bound on each conditional probability.
+
+Define \(|\Phi\rangle=(\Pi\otimes I)|\Psi\rangle/\sqrt{1-\Delta}\).
+Its Schmidt rank across \(S,A\) is at most
+\(\sum_{j=0}^t {n\choose j}\le 2^{n h_2(q_*)}\), where
+\(h_2(u)=-u\log_2u-(1-u)\log_2(1-u)\). To see the inequality, each
+word with \(j\le t\) zeros has Bernoulli weight
+\(q_*^j(1-q_*)^{n-j}\ge 2^{-n h_2(q_*)}\), and all word weights sum to
+one. The Schmidt decomposition thus provides a state on \(S\) and
+\(k=\lceil n h_2(q_*)\rceil\) qubits, together with a parameter-independent
+isometry into \(A\) restoring \(|\Phi\rangle\). The isometry extends from
+the occupied support since \(k\le n\) and \(\dim A=4^n\).
+The normalized compressed state is specified at preparation. No run is
+conditioned on a physical projection succeeding.
+
+\subsection{Transferring the readout slope and variance}
+
+Let \(\rho^\Psi_\theta,\rho^\Phi_\theta\) be the logical outputs obtained
+from the respective states with ideal reference storage and the terminal
+sensing recovery. Write \(\dot\rho\) for the phase derivative at zero.
+The difference \(D\) of the two input density operators satisfies
+\(\|D\|_1=2\sqrt{\Delta}\) by their pure-state overlap. The channel at
+zero and the recovery contract the trace norm on Hermitian operators.
+The same maps send \(-i[H,D]\) to the derivative difference, where
+\(H=\sum_{j=1}^n Z_j/2\) on the sensors. Consequently
+\begin{align}
+ \|\rho^\Psi_0-\rho^\Phi_0\|_1 &\le 2\sqrt{\Delta}, &
+ \|\dot\rho^\Psi-\dot\rho^\Phi\|_1
+ &\le 2\|H\|\,\|D\|_1=2n\sqrt{\Delta}.
+ \label{comp:derivative}
+\end{align}
+Let \(d_n,v_n\) denote the slope of the mean and the variance of \(J_y\)
+for \(\Psi\) at zero, and let \(d'_n,v'_n\) be the corresponding
+quantities for \(\Phi\). Since \(\|J_y\|=n/2\),
+\(|d'_n-d_n|\le n^2\sqrt{\Delta}\).
+The second moments differ by at most \(n^2\sqrt{\Delta}/2\). The original
+mean vanishes, and the projected state's mean has magnitude at most
+\(n\sqrt{\Delta}\). Subtracting the squared means yields
+\begin{equation}
+ |v'_n-v_n|\le n^2(\sqrt{\Delta}/2+\Delta)
+ \le \tfrac32 n^2\sqrt{\Delta}.
+ \label{comp:variance}
+\end{equation}
+These estimates control the two measured quantities entering the information
+bound directly.
+
+\subsection{Information per exposed probe}
+
+The erasure construction stores the compressed qubits in
+\(m=\lceil k/R\rceil\) dual-rail pairs. Since \(k\le Rm<k+1\), the code
+dimension specified by \(\lfloor Rm\rfloor\) suffices. Denote the probability
+of a correctable pattern by \(Q_m\). At the chosen rate there exists a
+deterministic code with \(Q_m\to1\) as \(m\to\infty\). On each such pattern
+the terminal decoder recovers the compressed reference exactly, including its
+correlations with the sensors. Decompression followed by the sensing recovery
+and measurement of \(J_y\) therefore gives the same distribution \(P_\theta\)
+on every correctable pattern. Combining the remaining patterns into a single
+failure symbol gives outcome weights \(Q_m P_\theta(y)\) and \(1-Q_m\).
+The pattern probabilities are independent of \(\theta\), so the classical
+information is \(Q_m I(P_\theta)\). The score covariance inequality gives
+\(I(P_\theta)\ge (d'_n)^2/v'_n\) for positive variance. If the variance
+vanishes, the slope vanishes as well and the resulting lower bound is zero.
+Thus, writing \([u]_+=\max(u,0)\), we obtain
+\begin{equation}
+ \frac{F_N(p,0)}{N}\ \ge\
+ \frac{Q_m}{n+2m}\,
+ \frac{[|d_n|-n^2\sqrt{\Delta}]_+^2}
+      {v_n+\tfrac32 n^2\sqrt{\Delta}},
+ \qquad N=n+2m .
+ \label{comp:finite}
+\end{equation}
+The same bound holds on replacing \(\Delta\) on the right by its upper
+bound in \eqref{comp:tail}. Each attempt uses every rail. The output flag,
+decoder and readout compose to a terminal POVM. Positive quantum capacity
+alone would give neither a vanishing fraction of memory rails nor control
+of a phase derivative for an approximately recovered state.
+
+For the limit take \(0<\delta<\pi/12\) and \(q_*=2\sin^2(2\delta)\).
+Then \(q_+<q_*<1/2\) for \(0<\epsilon<\delta/2\). At fixed \(p,\delta\),
+choose \(\epsilon>0\) small enough that the sensing coherence
+\(0<\xi(0)<1\) and response \(\gamma>0\).
+The sensing construction gives \(d_n/n\to\gamma/2\) and
+\(v_n/n\to(1-\xi(0)^2)/4\). First let \(n\to\infty\) with these
+parameters fixed. Equation~\eqref{comp:tail} suppresses all polynomially
+weighted errors in \eqref{comp:finite}, \(m\to\infty\), and
+\(2m/n\to2h_2(q_*)/R\). It follows that
+\begin{equation}
+ \sup_{N\ge1}\frac{F_N(p,0)}{N}
+ \ge \frac{1}{1+2h_2(q_*)/R}\,
+       \frac{\gamma^2}{1-\xi(0)^2}.
+ \label{comp:limits}
+\end{equation}
+Next send \(\epsilon\downarrow0\) at fixed \(\delta\). The single-site
+response ratio tends to \(4\eta\cos^2(\delta)/p\). Finally send
+\(\delta\downarrow0\). Then \(h_2(q_*)\to0\), yielding the lower bound
+\(4\eta/p\). At each fixed positive \(\delta\) the reference size grows
+linearly with \(n\). Its fraction vanishes in the iterated limit. The erasure
+rate \(R\) can be held fixed throughout for each \(p<1/2\).
+
+The product-Kraus upper bound gives \(F_N(p,0)\le 4N\eta/p\). Independent
+products of two probe blocks have additive output QFI, so optimizing the
+inputs gives \(F_{a+b}(p,0)\ge F_a(p,0)+F_b(p,0)\). Fekete's lemma
+identifies the full large-block limit with the supremum in
+\eqref{comp:limits}. Phase covariance transports the state and its
+derivative to any fixed operating point by unitary conjugation. Hence
+\begin{equation}
+ \lim_{N\to\infty}\frac{F_N(p,\theta)}{N}
+ =\sup_{N\ge1}\frac{F_N(p,\theta)}{N}
+ =\frac{4(1-p)}{p},\qquad 0<p<\tfrac12 .
+ \label{comp:result}
+\end{equation}

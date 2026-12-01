@@ -1,0 +1,136 @@
+\section{Counting unresolved excitations with paired strings}
+\label{paired:section}
+
+\paragraph{Exact information with a preserved reference.}
+Fix \(0<p<1/2\), write \(\eta=1-p\), and fix \(1/2<x<1\). On the
+integer interval \([a,b]\), where \(a=\lceil xn-n^{3/4}\rceil\) and
+\(b=\lfloor xn+n^{3/4}\rfloor\), let
+\[
+ \pi_j=Z_n^{-1}\exp\bigl[-(j-xn)^2/(2n^{4/3})\bigr]
+\]
+be the normalized weight law, extended by zero outside the interval.
+For sufficiently large \(n\), the interval is contained in
+\(\{1,\ldots,n-1\}\). Take the input on \(n\) sensors and a reference to be
+\[
+ |\Psi\rangle_{SA}=\sum_{z\in\{0,1\}^n}
+ \sqrt{\frac{\pi_{|z|}}{\binom n{|z|}}}\,|z\rangle_S|z\rangle_A ,
+\]
+where \(|z|\) is the excitation count. For a preserved reference,
+the Kraus branch for a loss set \(E\) on the sensors maps the occupied
+word pair to a multiple of \(|z\setminus E\rangle_S|z\rangle_A\) if
+\(E\subseteq\operatorname{supp}z\), and to zero otherwise. The
+bitwise XOR of the output strings equals the indicator of \(E\).
+Writing \(\mathbf 1_e\) for the binary indicator of a subset \(e\),
+the projectors for a nondemolition measurement of that difference are
+\[
+ D_e=\sum_{v\in\{0,1\}^n}
+ |v\oplus\mathbf 1_e,v\rangle\langle v\oplus\mathbf 1_e,v|.
+\]
+They partition the pair basis. On the branch for \(E\), \(D_E\)
+acts as the identity and every other \(D_e\) annihilates the state.
+Recording only the XOR therefore preserves coherence between all
+compatible strings.
+
+Let \(K\) be the input excitation count and \(M=|E|\).
+By uniformity of the word at fixed \(K=j\), each particular set
+\(e\) of size \(s\) has conditional probability
+\[
+ \Pr(E=e\mid K=j)
+ =\frac{\binom{j}{s}}{\binom n s}\,p^s\eta^{j-s}
+ \quad (s\le j),
+\]
+and zero for \(s>j\). Hence \(M\mid K\) is binomial with
+parameters \(K,p\), and the posterior of \(K\) given \(E\) depends
+only on \(M\). Each branch is pure, with phases \(e^{i\theta |z|}\)
+up to a global phase, so its QFI is \(4\operatorname{Var}(K\mid E)\).
+The weights of the orthogonal branches are independent of \(\theta\).
+The block sum \eqref{era:block-bound} therefore gives the exact
+assisted QFI
+\begin{equation}
+ F_{\rm pair}(n,p)=4\,\mathbb E\operatorname{Var}(K\mid M).
+ \label{paired:info}
+\end{equation}
+
+The same conditional-variance formula occurs for photon number in a two-arm interferometer with one lossless arm \cite{optical}. There the optical loss record is resolved by total surviving photon number when the input total is fixed. For a single damped qubit, a decay and an initially unexcited sensor both produce \(|0\rangle\). The decoded copy makes them distinguishable without revealing the initial string. The corresponding asymptotic optical coefficient and the \(n^{2/3}\) excitation-width scale have also been derived \cite{lensloss}. We now supply the variance estimate and count the noisy qubits required to carry the reference. The estimate concerns an average: for the outcome \(M=b\), whose probability is \(\pi_b p^b>0\), only \(K=b\) is compatible and the conditional variance is zero.
+
+\paragraph{Average posterior variance.}
+Put \(J(j,s)=\Pr(K=j,M=s)\) and \(r_j=\pi_{j-1}/\pi_j\) on
+\([a,b]\), so \(r_a=0\). The binomial coefficient identity gives
+\((j-s)r_jJ(j,s)=\eta jJ(j-1,s)\), including when both sides
+vanish. Summing over \(j\) in the prior support yields
+\[
+ \mathbb E[(K-M)r_K\mid M]
+ =\eta\,\mathbb E[(K+1)\mathbf 1_{\{K<b\}}\mid M].
+\]
+Equivalently,
+\begin{equation}
+ \mathbb E[pK-M\mid M]
+ =\eta+\mathbb E[(K-M)(1-r_K)\mid M]
+ -\eta(b+1)\Pr(K=b\mid M).
+ \label{paired:score}
+\end{equation}
+For \(a<j\le b\),
+\(\log r_j=(j-xn-\tfrac12)/n^{4/3}=O(n^{-7/12})\)
+uniformly over the prior support. Since \(0\le K-M\le n\), the
+interior contribution to \eqref{paired:score} is uniformly
+\(O(n^{5/12})\). The contribution at \(a\) has magnitude at most
+\(n\Pr(K=a\mid M)\). For either endpoint \(j=a,b\), a nearest
+integer to \(xn\) gives \(Z_n\ge e^{-1/(8n^{4/3})}\), while
+\(|j-xn|\ge n^{3/4}-1\). Thus \(\pi_j\le e^{-c n^{1/6}}\) for
+some \(c>0\) and sufficiently large \(n\). The average over \(M\)
+of \(\Pr(K=j\mid M)^2\) is at most \(\pi_j\), because the
+posterior probability lies in \([0,1]\). Both endpoint terms
+have \(L^2\) norm at most \((n+1)e^{-c n^{1/6}/2}\), including
+loss counts whose posterior concentrates at an endpoint.
+It follows that \(\mathbb E[(\mathbb E[pK-M\mid M])^2]=O(n^{5/6})\).
+
+The estimator \(M/p\) is unbiased conditional on \(K\), with mean
+square error \((\eta/p)\mathbb E K\). Projecting onto the conditional
+mean given \(M\) gives the finite identity
+\begin{equation}
+ \mathbb E\operatorname{Var}(K\mid M)
+ =\frac{\eta}{p}\mathbb E K
+ -p^{-2}\mathbb E\bigl[(\mathbb E[pK-M\mid M])^2\bigr].
+ \label{paired:risk}
+\end{equation}
+Since \(|K/n-x|\le n^{-1/4}\), the left side divided by \(n\)
+converges to \(x\eta/p\) at fixed \(x,p\).
+
+\paragraph{Encoding the reference in counted probes.}
+The reference has a basis vector for every word with nonzero
+amplitude. Its Schmidt support contains at most
+\(\sum_{\ell=0}^{n-a}\binom n\ell\) full strings, since an occupied
+word has at most \(n-a\) zeros. Put \(q_n=(n-a)/n\), which tends to
+\(1-x<1/2\). For all sufficiently large \(n\), the count is at most
+\(2^{n h_2(q_n)}\), where \(h_2\) is binary entropy in bits.
+Indeed, each word of zero count at most \(nq_n\) has probability at
+least \(q_n^{nq_n}(1-q_n)^{n(1-q_n)}=2^{-n h_2(q_n)}\) under
+the product law assigning probability \(q_n\) to a zero.
+Compressing by a basis isometry into \(k=\lceil n h_2(q_n)\rceil\)
+logical qubits preserves the state exactly.
+
+Choose any fixed \(0<R<1-2p\), and use
+\(m=\lceil k/R\rceil\) rail pairs. The exact code of
+\eqref{era:tail} recovers the logical reference on a total flag
+probability \(Q_{\mathcal G}\to1\), since \(m\to\infty\) at fixed
+\(x\). After decompression, every good block gives the assisted
+state used in \eqref{paired:info}. Monotonicity of QFI under this
+fixed terminal recovery and the orthogonal block sum give
+\(F_N(p,\theta)\ge Q_{\mathcal G} F_{\rm pair}(n,p)\) at
+\(N=n+2m\), with all flag outcomes included. The ratio \(k/n\)
+converges to \(h_2(1-x)\). Taking \(n\to\infty\) first at fixed
+\(p,R,x\), one obtains
+\[
+ \sup_{N\ge1}\frac{F_N(p,\theta)}{N}
+ \ge \frac{4x\eta/p}{1+2h_2(1-x)/R}.
+\]
+Taking \(x\uparrow1\) afterward gives \(4\eta/p\). The upper bound gives equality
+for the supremum. Products of admissible inputs are admissible, and
+QFI is additive on product families, so \(F_{N+L}\ge F_N+F_L\)
+by taking suprema. Fekete's lemma gives
+\(\lim_{N\to\infty}F_N/N=\sup_N F_N/N\), including block sizes
+outside the constructed subsequence. Finally the damping map commutes
+with \(Z\) rotations. At any operating phase \(\theta_0\) the local
+output family equals that at zero conjugated by the fixed unitary
+\(U_{\theta_0}^{\otimes N}\), with the local displacement as parameter.
+Unitary invariance gives the same optimum at every phase.

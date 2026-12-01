@@ -1,0 +1,19 @@
+Paired with preserved reference, n=2, p=0.10, theta=0.00
+  Excitation law (0.0, 0.4, 0.6)
+  Full SLD QFI 0.943990799310, conditional variance x4 0.943990799310
+  Maximum loss mass 0.006000000000, conditional QFI 0.000000000000
+  Recorded one-loss failures 0.148000000000
+  All-start QFI 0.827234042553, accepted-only QFI 0.970931974828
+Paired with preserved reference, n=3, p=0.10, theta=0.37
+  Excitation law (0.0, 0.1, 0.7, 0.2)
+  Full SLD QFI 1.141994489945, conditional variance x4 1.141994489945
+  Maximum loss mass 0.000200000000, conditional QFI 0.000000000000
+  Recorded one-loss failures 0.184600000000
+  All-start QFI 0.939879647042, accepted-only QFI 1.152660837677
+One signal and two memory rails, p=0.10, theta=0.00
+  Preserved mass 0.900000000000, vacuum mass 0.100000000000
+  All-start QFI 0.788342245989, preserved-reference QFI 0.875935828877
+One signal and two memory rails, p=0.10, theta=0.63
+  Preserved mass 0.900000000000, vacuum mass 0.100000000000
+  All-start QFI 0.788342245989, preserved-reference QFI 0.875935828877
+All checks passed.

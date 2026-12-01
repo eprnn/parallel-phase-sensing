@@ -1,0 +1,11 @@
+Sanitized release specification SHA256 9e69aeb3e25205ecc5224ea2ac92c5464a490459e4d2df42d67bd1df542c7a31
+Fixed p=1/10. Values are QFI per physical qubit, using all starts.
+Verified the exact prefix m=1..31.
+Monotone upper bound for m>=32: 4.395115289974415981
+Balanced unique maximizing size m=12, maximum [5.285521490824723676, 5.285521490824723677]
+  Every other size <= 5.269432191442439611
+  Strictly below 9.
+Population-optimized unique maximizing size m=14, maximum [5.862189142814904101, 5.862189142814904102]
+  Every other size <= 5.845317072227891492
+  Maximizing excited population [0.676454100661371155, 0.676454100661371156]
+  Strictly below 9.

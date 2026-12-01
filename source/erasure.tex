@@ -1,0 +1,153 @@
+\section{Encoding a reference in the noisy probes}
+\label{era:section}
+
+Let \(S\) consist of \(n\) sensing qubits, and let \(A\) be a \(k\)-qubit
+reference register in an arbitrary joint input state \(\rho_{SA}\).
+We encode \(A\) into \(m\) pairs, so that \(N=n+2m\) qubits traverse
+the same parallel channel layer.
+
+\paragraph{Exact flagged erasure.}
+Write \(\eta=1-p\) and let \(W|0\rangle=|10\rangle\),
+\(W|1\rangle=|01\rangle\). Both basis states of this rail subspace
+have one excitation, and \(e^{-i\theta Z/2}\otimes e^{-i\theta Z/2}\)
+acts as the identity there. For amplitude damping, the four two-qubit
+Kraus operators composed with \(W\) are
+\(\sqrt{\eta}\,W\), \(\sqrt p\,|00\rangle\langle 0|\),
+\(\sqrt p\,|00\rangle\langle 1|\), and \(0\).
+Thus, on any operator \(X\) on a qubit and an external system \(B\),
+the encoded pair and \(B\) emerge in the operator
+\begin{equation}
+ \eta (I_B\otimes W)X(I_B\otimes W^\dagger)
+ +p\,\operatorname{Tr}_{\rm qubit}(X)\otimes |00\rangle\langle00|.
+ \label{era:rail}
+\end{equation}
+The use of two rails to identify decay is established \cite{chuang}. The erasure law above holds even for entangled pairs.
+The surviving rail subspace and the flag \(|00\rangle\) are orthogonal.
+
+Let \(V\) encode \(A\) into \(m\) abstract qubits before the rail
+isometries \(W^{\otimes m}\), and put
+\(\widetilde\rho=(I_S\otimes V)\rho_{SA}(I_S\otimes V^\dagger)\).
+Iterating \eqref{era:rail} gives the physical output
+\begin{equation}
+ \rho_{\rm out}(\theta)
+ =\bigoplus_{E\subseteq [m]} q_E\,\sigma_E(\theta),
+ \qquad q_E=p^{|E|}\eta^{m-|E|}.
+ \label{era:blocks}
+\end{equation}
+Here \([m]=\{1,\ldots,m\}\) and \(\sigma_E(\theta)\) is
+\((\mathcal E_{p,\theta}^{\otimes n}\otimes\operatorname{Tr}_E)
+(\widetilde\rho)\), embedded by \(W\) on the surviving pairs and
+with flags inserted on \(E\). Each block has unit trace. Its
+projector is independent of \(\theta\) and is readable on the
+physical output by the pairwise projectors \(WW^\dagger\) and
+\(|00\rangle\langle00|\), completed on the unused state \(|11\rangle\).
+The flag measurement preserves the output within each block.
+
+\paragraph{Exact recovery with a finite probability bound.}
+Fix \(0<p<1/2\), \(0<R<1-2p\), and integers \(m\ge1\) and
+\(0\le k\le Rm\). Define \(\tau=p+(1-2p-R)/4\).
+There is an encoding \(V\) with a set \(\mathcal G\) of exactly
+correctable patterns such that
+\begin{equation}
+ Q_{\mathcal G}:=\sum_{E\in\mathcal G}q_E
+ \ \ge\ 1-\exp[-2(\tau-p)^2m]-2^{-(1-2p-R)m/2}.
+ \label{era:tail}
+\end{equation}
+This rate range agrees with the qubit erasure capacity \cite{bds}.
+For the finite statement, take the simultaneous \(+1\) eigenspace
+of \(Z_{k+1},\ldots,Z_m\), conjugated by a uniform Clifford \(U\)
+modulo global phase. Exact correction for known locations is standard \cite{grassl}. Write \(P\) for the code projector.
+The erasure Kraus operators \(A_b=\langle b|_E\otimes I_{E^c}\)
+have products \(A_b^\dagger A_{b'}\) spanning the Pauli operators
+supported on \(E\). A Pauli that anticommutes with a stabilizer
+generator compresses to zero under \(P\); a Pauli in the stabilizer
+up to phase compresses to a scalar multiple of \(P\).
+Call \(E\) good if every Pauli supported on \(E\) that commutes with
+the stabilizer belongs to it up to phase.
+
+For a good pattern, therefore,
+\(V^\dagger A_b^\dagger A_{b'}V=c_{bb'}I_A\).
+Diagonalize the positive matrix \(c\) by a unitary mixing of the
+Kraus operators. Each resulting Kraus operator restricted to the
+code is, for a positive eigenvalue, its square root times an
+isometry from \(A\). These isometries have mutually orthogonal
+ranges. Measuring their range projectors and applying the
+corresponding inverse isometries recovers the logical input, with
+an arbitrary state assigned to the complementary outcome to
+complete a trace-preserving map. This defines a fixed recovery
+\(\mathcal R_E\) on the physical block after undoing the surviving
+rail embeddings and removing the fixed flags. The recovered channel
+is the identity on all logical operators and hence also preserves
+correlations with \(S\).
+
+For fixed \(E\) of size \(s\), there are \(4^s-1\) nonidentity
+Paulis supported on \(E\) modulo phase. Clifford conjugation acts
+transitively on the \(4^m-1\) nonidentity Pauli classes. For the
+unconjugated stabilizer, \(2^{m+k}\) Pauli classes commute with all
+\(m-k\) generators, since each of the last \(m-k\) tensor factors
+can only be \(I\) or \(Z\). Of those classes \(2^{m-k}\) are in the
+stabilizer. The union bound therefore gives
+\[
+ \Pr_U(E\text{ is bad})
+ \le (4^s-1)\frac{2^{m+k}-2^{m-k}}{4^m-1}
+ \le 2^{2s+k-m}.
+\]
+Average over the independent Bernoulli erasures in
+\eqref{era:blocks}. For \(s>\tau m\), Hoeffding's inequality bounds
+the total pattern probability by \(\exp[-2(\tau-p)^2m]\).
+For \(s\le\tau m\) the displayed union bound is at most
+\(2^{(2\tau+R-1)m}=2^{-(1-2p-R)m/2}\).
+Some fixed \(U\) has total bad-pattern probability at most this
+sum of bounds, proving \eqref{era:tail}.
+
+\paragraph{All-trial information.}
+For a smooth family of the form \eqref{era:blocks}, at any operating
+point \(\theta\),
+\begin{equation}
+ F_Q(\rho_{\rm out}(\theta))
+ =\sum_E q_E F_Q(\sigma_E(\theta))
+ \ge \sum_{E\in\mathcal G}q_E
+ \frac{\bigl(\partial_\theta\operatorname{Tr}
+       [\sigma_E(\theta)M_E]\bigr)^2}
+      {\operatorname{Var}_{\sigma_E(\theta)}(M_E)}
+ \label{era:block-bound}
+\end{equation}
+for fixed Hermitian block observables \(M_E\). To see the equality,
+choose the symmetric logarithmic derivative \(L_E\) in an eigenbasis
+of \(\sigma_E\) by setting its \(ij\) entry to
+\(2(\partial_\theta\sigma_E)_{ij}/(\lambda_i+\lambda_j)\) when the
+denominator is positive and zero otherwise. The derivative
+vanishes on the kernel-to-kernel block by positivity on both
+sides of the operating point. Thus \(\bigoplus_E L_E\), extended
+by zero on the unused physical subspace, is a symmetric logarithmic
+derivative for \(\rho_{\rm out}\). Evaluating its weighted square
+gives the equality. The inequality is Cauchy--Schwarz applied to
+\(\operatorname{Re}\operatorname{Tr}[\sigma_E L_E(M_E-\mu_E I)]\),
+where \(\mu_E=\operatorname{Tr}(\sigma_E M_E)\). A zero variance
+forces a zero derivative, and the corresponding term is taken as zero.
+
+On every good pattern, \(\mathrm{id}_S\otimes\mathcal R_E\) yields the
+same state \((\mathcal E_{p,\theta}^{\otimes n}\otimes\mathrm{id}_A)
+(\rho_{SA})\). For any fixed further terminal processing and any
+terminal observable \(J\), the output state \(\omega(\theta)\) of
+the processing is consequently the same on each good pattern.
+Pulling the spectral measurement of \(J\) back through the
+processing and recovery defines a POVM in each good block.
+Combining these POVMs with one labeled outcome for each bad
+pattern defines a single terminal POVM on the physical probes
+(with arbitrary completion on the unused subspace). By the
+\(\theta\)-independence of \(q_E\), its classical Fisher information
+is the weighted sum of the conditional Fisher informations.
+This information is bounded above by the SLD information by
+Cauchy--Schwarz applied to each POVM effect. Cauchy--Schwarz for
+the spectral probabilities of \(J\) then gives
+\begin{equation}
+ \frac{F_Q(\rho_{\rm out}(\theta))}{N}
+ \ge \frac{Q_{\mathcal G}}{n+2m}\,
+   \frac{\bigl(\partial_\theta\operatorname{Tr}
+                    [\omega(\theta)J]\bigr)^2}
+        {\operatorname{Var}_{\omega(\theta)}(J)} .
+ \label{era:transfer}
+\end{equation}
+The normalization counts every probe and the measurement records
+an outcome for every trial.

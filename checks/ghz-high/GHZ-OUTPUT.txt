@@ -1,0 +1,17 @@
+Sanitized release specification SHA256 070be45b82bf71117b0357186b73b6457d42e2ce096db54963e41277f6bcfd89
+Exact rational prefix m=1..15; monotone tail m>=16.
+Intervals have 18 outward decimal places.
+p=1/2, eta/p=1
+  Tail cap 0.000976562500000000
+  Unique maximizing block size m=2
+  Maximum all-start QFI/qubit [0.686291501015239609, 0.686291501015239610]
+  Optimal excited population [0.585786437626904951, 0.585786437626904952]
+  Every other size <= 0.666666666666666667
+  At least 0.313708498984760390 below eta/p.
+p=51/100, eta/p=49/51
+  Tail cap 0.000706833711516110
+  Unique maximizing block size m=2
+  Maximum all-start QFI/qubit [0.659005176417117564, 0.659005176417117565]
+  Optimal excited population [0.585737918360390295, 0.585737918360390296]
+  Every other size <= 0.627210499280377582
+  At least 0.301779137308372631 below eta/p.

@@ -1,0 +1,23 @@
+Disjoint excitation pairs appear in Koczor et al., Eq.~(19) and Appendix~C \cite{koczor}. Their variational amplitude-damping comparisons extend through \(N=9\) and optimize frequency precision over interrogation time. At fixed damping, phase QFI per qubit is at most \(N\) by the spectral range of \(J_z\) and monotonicity under damping. Thus none of those reported sizes can strictly exceed \(9\).
+
+Kielinski, Schmidt and Hammerer derive fixed-time phase sensitivities for balanced and unbalanced GHZ probes \cite{kielinski}. For a block of \(m\) qubits with all-excited population \(t\), the output block on the two extremal strings has trace \(w=1-t+t(\eta^m+p^m)\). The \(p^m\) term accounts for complete silent decay. Its coherence has magnitude \(\sqrt{t(1-t)\eta^m}\) and rotates at \(m\theta\). The orthogonal outputs are phase independent. Multiplying the normalized block's phase QFI by \(w\) gives \(F/m=4m\eta^m t(1-t)/w\). Its maximum over \(t\) is
+\[
+ f_m=\frac{4m\eta^m}{(1+\sqrt{\eta^m+p^m})^2},
+\]
+equivalently their Eq.~(8) with spontaneous decay alone. At \(p=1/10\) the maximizing block has \(m=14\) and \(f_{14}<5.863\). The verification package encloses the finite prefix by rational arithmetic and bounds the remaining tail by \(4m\eta^m\). At \(p=1/2\) and \(p=0.51\), the maximizing block has \(m=2\) in each case and its respective maxima are below \(0.6863\) and \(0.6591\). Products of independent blocks give a size-weighted mean and obey the same ceilings. Population imbalance of one repetition pair is therefore already present in Ref.~\cite{kielinski}; the construction in Section~\ref{sf:section} also squeezes the spin across different pairs.
+
+Yin, Albert and Zhou's Theorem~8 extends their achievable scaling to amplitude damping with unquantified multiplicative constants \cite{yin}. Their Appendix~F, Eq.~(135), uses an unencoded transverse-spin moment witness. For \(J_y=\sum_i Y_i/2\) and the phase convention here, its squared mean slope divided by variance and qubit count is
+\[
+ \frac{\eta\langle J_x\rangle^2}
+ {N[\eta\operatorname{Var}_{\rm in}(J_y)+Np/4]}\le\frac{\eta}{p}.
+\]
+Indeed, distinct transverse sites acquire the factor \(\eta\), the single-site squares remain \(I/4\), and \(|\langle J_x\rangle|\le N/2\). This estimate concerns only the moment witness. The full outcome distribution and other measurements can contain additional information.
+
+Arieli, Retzker and Gefen rotate the squeezed spin about its squeezed axis and optimize the resulting transverse-spin sensitivity \cite[Supplemental Eqs.~(S7)--(S14)]{arieli}. In their physical pair implementation a parity check detects the first decay, at which point they discard the pair \cite[Supplemental Sec.~IV, p.~18]{arieli}. At fixed exposure and zero temperature the surviving block has the same coherence in both protocols. For an initially excited pair the monitored protocol assigns erasure probability \(1-\eta^2\). The terminal protocol instead gives odd outputs with probabilities \(p\eta\) each and a silent return to \(|00\rangle\) with probability \(p^2\). With ground population \(u\), their fixed-time survival factors are \((1,\eta^2)\) and the monitored second moment is \([u+(1-u)\eta^2]/4\). The silent return adds \((1-u)p^2/4\) to this variance and leaves the mean unchanged.
+
+There is an exact one-way relation. Keep the surviving block of the monitored output and replace its erasure flag with
+\[
+  \frac{p\,|00\rangle\langle00|+
+  \eta\bigl(|01\rangle\langle01|+|10\rangle\langle10|\bigr)}{2-p}.
+\]
+This phase-independent channel reproduces the full terminal state for any encoded input, including a pair entangled with the other probes: every erased branch is proportional to the input's excited diagonal block. The reverse conversion is impossible for \(0<p<1\). The monitored outputs distinguish ground and excited preparations perfectly, whereas their terminal outputs share the ground outcome with weight \(p^2\) for the excited input. Thus the monitored instrument can simulate our measurement. Its optimized information rate does not, by itself, give an achievable precision after a single unmonitored exposure. Equation~\eqref{sf:bound} gives an achievable lower bound on the Fisher information of the specified terminal statistic.

@@ -1,0 +1,133 @@
+\section{A finite block at ten percent damping}
+\label{fin:example}
+
+At \(p=1/10\), the counted-memory construction achieves phase
+quantum Fisher information per total probe of at least \(9.146095\) with
+\(N=2{,}812{,}316\) qubits. Here \(N\) counts every qubit sent through the
+single parallel channel layer, including the dual-rail memory. The
+information is local at \(\theta=0\) and uses the phase convention
+\(U_\theta=\exp(-i\theta Z/2)\). The comparison value is
+\(\eta/p=9\), where \(\eta=1-p\).
+
+Choose the following exact parameter values, with angles in radians.
+\begin{equation}
+\label{fin:parameters}
+ n=10^6,\qquad
+ p=\frac{1}{10},\qquad
+ \delta=\frac{1}{5},\qquad
+ \epsilon=\frac{3}{20},\qquad
+ q_*=\frac{4}{25},\qquad R=\frac{7}{10}.
+\end{equation}
+The number \(n\) counts the sensing qubits. Prepare the logical
+spin-squeezed state with twist \(\mu=2n^{-2/3}\), in the convention where
+the twisting unitary is \(\exp(-i\mu J_z^2/2)\). Choose the rotation
+about \(J_x\) that aligns the smaller eigenvalue of the \(y,z\)
+covariance matrix with the measured \(J_y\).
+For this choice of \(\delta,\epsilon\), the probability bound for
+a sensing zero is
+\(q_+=\sin^2(\delta+\epsilon)=0.11757890635775578687\ldots<q_*\).
+Projection onto sensing words with at most
+\(\lfloor nq_*\rfloor=160{,}000\) zeros discards probability at most
+\begin{equation}
+\label{fin:tail}
+ \overline{\Delta}=\exp[-2n(q_*-q_+)^2].
+\end{equation}
+Indeed, conditional on a logical basis word recorded in the reference,
+the sensing zero indicators are independent and each has mean at most
+\(q_+\). Hoeffding's inequality bounds the tail for each word, and
+averaging over the word probabilities gives~\eqref{fin:tail}.
+The projection defines a normalized input at preparation. Every
+prepared block enters the channel.
+
+The retained sensing space has dimension at most \(2^{n h_2(q_*)}\),
+where \(h_2(q)=-q\log_2 q-(1-q)\log_2(1-q)\). Consequently the
+projected reference fits in \(k=\lceil n h_2(q_*)\rceil\) qubits.
+For the parameters in~\eqref{fin:parameters},
+\(n h_2(q_*)\) lies strictly between \(634309.55464056\) and
+\(634309.55464057\). The complete probe count is
+\begin{equation}
+\label{fin:count}
+ k=634{,}310,\qquad
+ m=\lceil k/R\rceil=906{,}158,\qquad
+ N=n+2m=2{,}812{,}316 .
+\end{equation}
+Each of the \(m\) memory symbols occupies two physical qubits. The
+stabilizer code uses \(k=\lfloor Rm\rfloor\) logical qubits. Set
+\(\tau=p+(1-2p-R)/4=1/8\). Dual-rail erasure flags have independent
+Bernoulli probability \(p\) and are independent of \(\theta\).
+The stabilizer averaging argument gives a deterministic code whose
+probability of an uncorrectable pattern is bounded above by
+\begin{equation}
+\label{fin:erasure}
+ \overline f=
+ \exp[-2m(\tau-p)^2]+2^{-(1-2p-R)m/2}
+ =\exp(-m/800)+2^{-m/20}.
+\end{equation}
+The two terms bound the probability of exceeding the erasure
+threshold and the average probability of a decoding failure at or
+below that threshold, respectively. On each correctable pattern the
+reference decoding is exact for the projected input, including its
+entanglement with the sensing qubits.
+
+For the unprojected logical output, write \(s\) for the slope of the
+\(J_y\) mean at \(\theta=0\) and \(v\) for its variance there. To make
+the numerical substitution explicit, set \(u=\epsilon/\sqrt{\eta}\)
+and let
+\begin{align}
+ \xi &=
+ p(\cos(2\delta)+\cos(2\epsilon))\sin^2 u
+ +\sqrt{\eta}\sin(2\epsilon)\sin(2u)
+ +\cos(2\epsilon)\cos(2u),\\
+ \gamma &=\sqrt{\eta}\sin(2\delta)\sin(2u),\\
+ a&=1-\cos^{n-2}\mu,\qquad
+ b=4\sin(\mu/2)\cos^{n-2}(\mu/2).
+\end{align}
+The finite spin moments give
+\begin{align}
+ s&=\frac{\gamma n}{2}\cos^{n-1}(\mu/2),\\
+ v&=\frac{n}{4}(1-\xi^2)
+  +\xi^2\frac{n}{4}
+    \left[1+\frac{n-1}{4}(a-\sqrt{a^2+b^2})\right].
+\end{align}
+The projected input changes the slope by at most
+\(n^2\sqrt{\overline{\Delta}}\) and the variance by at most
+\(3n^2\sqrt{\overline{\Delta}}/2\). These follow by bounding the change
+in the state and its phase derivative in trace norm. Applying the
+information inequality for the \(J_y\) readout on the correctable
+branches gives the following lower bound on the QFI \(F_Q\) of the
+full physical output.
+\begin{equation}
+\label{fin:lowerbound}
+ \frac{F_Q}{N}\ \ge\
+ B :=
+ \frac{1-\overline f}{N}\,
+ \frac{[\max\{0,s-n^2\sqrt{\overline{\Delta}}\}]^2}
+ {v+\tfrac32 n^2\sqrt{\overline{\Delta}}}.
+\end{equation}
+A terminal measurement can first read the erasure pattern and then,
+on a correctable branch, implement the recovered \(J_y\) measurement
+as a joint measurement on the channel outputs. The
+classical Fisher information of this measurement obeys the same
+bound by the branchwise slope--variance inequality. An uncorrectable
+flag is recorded as an outcome, and all prepared blocks count toward
+the resource. The factor \(1-\overline f\) is retained in
+\eqref{fin:lowerbound}.
+
+The supporting interval replay
+(\textnormal{finite\_interval\_replay.py}) evaluates
+\eqref{fin:lowerbound} in 220-bit Arb ball arithmetic, entering the
+parameters as exact rationals. It encloses \(B\) in
+\begin{equation}
+\label{fin:interval}
+ [\,9.14609512311022185944024,\quad
+    9.14609512311022185944025\,].
+\end{equation}
+In particular the calculation retains both positive terms in
+\(\overline f\) and uses
+\(\sqrt{\overline{\Delta}}=\exp[-n(q_*-q_+)^2]\) directly so that
+neither correction is lost to floating-point underflow. The row
+establishes existence at a finite channel use count. The stabilizer
+argument selects a code by averaging over the Clifford ensemble.
+The calculation supplies a guaranteed rate for some code in that
+ensemble without specifying a particular stabilizer or its decoder
+circuit.
