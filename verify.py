@@ -44,7 +44,7 @@ def verify_manifest():
         path = ROOT / relative
         require(sha256(path.read_bytes()).hexdigest() == expected,
                 f"Checksum mismatch: {name}")
-    require(len(seen) == 36, f"Expected 36 checksummed files, found {len(seen)}")
+    require(len(seen) == 45, f"Expected 45 checksummed files, found {len(seen)}")
     print(f"PASS manifest ({len(seen)} files)")
 
 

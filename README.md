@@ -4,6 +4,10 @@ This package contains the paper's LaTeX source, the vector figure and its genera
 
 The paper and source package are paired in the [Zenodo archive](https://doi.org/10.5281/zenodo.24712729) and [GitHub release v1.0.0](https://github.com/eprnn/parallel-phase-sensing/releases/tag/v1.0.0). See RIGHTS.md for the terms covering this package.
 
+## Lean proofs
+
+The [Lean supplement](lean/README.md) formalizes the dual-rail erasure identity, the finite posterior-score identity and the tilted-pair threshold. It also checks arithmetic from an earlier counted-reference construction. The supplement was added after the v1.0.0 archive. Its README gives build instructions and the scope of each theorem.
+
 ## Verify the files and rebuild the paper
 
     sha256sum -c SHA256SUMS
