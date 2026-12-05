@@ -4,10 +4,6 @@ This package contains the paper's LaTeX source, the vector figure and its genera
 
 The paper and source package are paired in the [Zenodo archive](https://doi.org/10.5281/zenodo.24712729) and [GitHub release v1.0.0](https://github.com/eprnn/parallel-phase-sensing/releases/tag/v1.0.0). See RIGHTS.md for the terms covering this package.
 
-![Single-panel comic poster titled "Alice, Bob & Friends: Parallel Phase Sensing": Peggy and Alice send parallel cyan qubit phase probes straight through an AMPLITUDE DAMPING (p < 1/2) cloud beneath a NO NOISELESS ANCILLAS! sign while Referee #2 asks where the shielded reference is, and Bob and Victor (holding a certified checkmark clipboard) point to a green monitor reading Passive-Reference QFI / Qubit Attained! answering that for any damping p < 1/2 fully exposed probes still reach the passive-reference asymptotic Fisher limit, with a Lean supplement.](comic/parallel-phase-sensing.png)
-
-*AI-generated illustration of the result (not part of the paper) — see [GitHub release v1.0.0](https://github.com/eprnn/parallel-phase-sensing/releases/tag/v1.0.0), [Zenodo](https://doi.org/10.5281/zenodo.24712729), and the [Lean supplement](lean/README.md).*
-
 ## Lean proofs
 
 The [Lean supplement](lean/README.md) formalizes the dual-rail erasure identity, the finite posterior-score identity and the tilted-pair threshold. It also checks arithmetic from an earlier counted-reference construction. The supplement was added after the v1.0.0 archive. Its README gives build instructions and the scope of each theorem.
