@@ -1,5 +1,15 @@
 # Parallel phase sensing without noiseless ancillas under amplitude damping
 
+## Revised preprint · 12 December 2026
+
+This preprint updates the layout, AI contributions and verification statement. It has not been peer reviewed.
+
+**Parallel phase sensing without noiseless ancillas under amplitude damping** · v1.0.1
+
+[PDF](editions/v1.0.1/parallel-phase-sensing.pdf) · [Source](editions/v1.0.1/paper-source.zip) · [Changes](editions/v1.0.1/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/parallel-phase-sensing/releases/tag/v1.0.1) · [Paper page](https://ernopirinen.com/research/parallel-phase-sensing/)
+
+## Research and earlier materials
+
 This package contains the paper's LaTeX source, the vector figure and its generator, sanitized release copies of numerical specifications, and the verification programs and reference outputs. Extract the archive before running the commands below.
 
 The paper and source package are paired in the [Zenodo archive](https://doi.org/10.5281/zenodo.24712729) and [GitHub release v1.0.0](https://github.com/eprnn/parallel-phase-sensing/releases/tag/v1.0.0). See RIGHTS.md for the terms covering this package.
