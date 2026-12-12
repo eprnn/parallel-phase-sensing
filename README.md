@@ -6,7 +6,7 @@ This preprint updates the layout, AI contributions and verification statement. I
 
 **Parallel phase sensing without noiseless ancillas under amplitude damping** · v1.0.1
 
-[PDF](editions/v1.0.1/parallel-phase-sensing.pdf) · [Source](editions/v1.0.1/paper-source.zip) · [Changes](editions/v1.0.1/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/parallel-phase-sensing/releases/tag/v1.0.1) · [Paper page](https://ernopirinen.com/research/parallel-phase-sensing/)
+[PDF](editions/v1.0.1/parallel-phase-sensing.pdf) · [Source](editions/v1.0.1/paper-source.zip) · [Changes](editions/v1.0.1/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/parallel-phase-sensing/releases/tag/v1.0.1) · [Paper page](https://ernopirinen.com/research/parallel-phase-sensing/) · [Zenodo](https://doi.org/10.5281/zenodo.25127617)
 
 ## Research and earlier materials
 
